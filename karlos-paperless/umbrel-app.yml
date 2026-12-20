@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: files
 name: Paperless-ngx (NAS)
-version: "3.6.2"
+version: "3.6.2-patch.1"
 tagline: Paperless-ngx with media and consume on your NAS
 description: >-
   Paperless-ngx 3.6.2 with document media and the consume folder on the UNAS Personal-Drive share. This is a separate install from the official Umbrel Paperless app: its own database, its own port, and its own containers.
@@ -30,13 +30,10 @@ description: >-
 
   - Supports PDF documents, images, plain text files, Office documents (Word, Excel, Powerpoint, and LibreOffice equivalents) and more.
 releaseNotes: >-
-  Update from Paperless-ngx 3.4.2 to 3.6.2. Gotenberg is 8.40.0 so email and Office conversion keep working with 3.6. Postgres stays on 16. Media and consume stay on Personal-Drive Documents/Paperless. Port 2350, Australia/Adelaide, and 30-second consume polling are unchanged.
+  This is still Paperless-ngx 3.6.2. LAN and Tailscale access work again on port 2350, including umbrel, umbrel.local, 192.168.1.162, 100.117.57.70, and umbrel.tailf02af6.ts.net. https://docs.karloshagen.xyz stays allowed. Sign in again after updating if the previous session was rejected.
 
 
-  First start after this update applies database migrations 0028–0031 and rebuilds the Tantivy search index. Leave the app running until that finishes. Sign in again after updating. If sign-in fails, wait a few minutes and retry.
-
-
-  If you share documents, readers now need permission to view notes as well as access to the document.
+  Media and consume stay on Personal-Drive Documents/Paperless. Port 2350, Australia/Adelaide, and 30-second consume polling are unchanged.
 
 
   Upstream notes: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v3.6.2

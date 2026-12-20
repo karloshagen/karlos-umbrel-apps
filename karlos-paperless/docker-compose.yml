@@ -64,6 +64,12 @@ services:
       # v3 reads PAPERLESS_CONSUMER_POLLING_INTERVAL (seconds). NAS consume needs polling.
       PAPERLESS_CONSUMER_POLLING_INTERVAL: 30
       PAPERLESS_TIME_ZONE: Australia/Adelaide
+      # 3.5+ restricts Host when PAPERLESS_URL is set. Keep the Cloudflare
+      # hostname and add LAN/Tailscale names. Ports are stripped by Django.
+      PAPERLESS_URL: https://docs.karloshagen.xyz
+      PAPERLESS_ALLOWED_HOSTS: docs.karloshagen.xyz,umbrel.tailf02af6.ts.net,100.117.57.70,192.168.1.162,umbrel,umbrel.local,localhost,127.0.0.1,karlos-paperless_webserver_1
+      # Login POSTs need full origins. HTTP LAN/Tailscale uses port 2350.
+      PAPERLESS_CSRF_TRUSTED_ORIGINS: https://docs.karloshagen.xyz,http://umbrel.tailf02af6.ts.net:2350,http://100.117.57.70:2350,http://192.168.1.162:2350,http://umbrel:2350,http://umbrel.local:2350,http://localhost:2350,http://127.0.0.1:2350
 
   gotenberg:
     container_name: karlos-paperless_gotenberg_1
