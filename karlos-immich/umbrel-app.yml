@@ -12,10 +12,10 @@ folderAccess:
         readOnly: true
 category: files
 name: Immich (NAS)
-version: "v3.4.1"
+version: "v3.4.3"
 tagline: Immich with originals on your NAS
 description: >-
-  Immich v3.4.1 with the upload library on the UNAS Personal-Drive share. This is a separate install from the official Umbrel Immich app: its own database, its own port, and its own containers.
+  Immich v3.4.3 with the upload library on the UNAS Personal-Drive share. This is a separate install from the official Umbrel Immich app: its own database, its own port, and its own containers.
 
 
   Original photos and videos are stored on the SMB share Umbrel already mounts at /home/umbrel/umbrel/network/UNAS-Pro-4.local/Personal-Drive/Photos/Immich. Postgres, Redis, the machine-learning model cache, thumbnails, and transcoded video stay on this app's local storage.
@@ -58,7 +58,7 @@ description: >-
 
   - User-defined storage structure
 releaseNotes: >-
-  Update from v3.3.5 to v3.4.1, which includes the v3.4.0 feature release. Security fixes covering shared links, OAuth cookies, and a tighter Content Security Policy. Mobile tags, JPEG XL support, workflow OCR triggers and filters, and faster shared links. Bug fixes. No breaking changes listed. Upstream notes: https://github.com/immich-app/immich/releases/tag/v3.4.0 and https://github.com/immich-app/immich/releases/tag/v3.4.1
+  Update from v3.4.1 to v3.4.3. Critical security fix for remote code execution through ExifTool when uploading files; metadata processing now ignores embedded JSON tags. v3.4.2 and v3.4.3 bug fixes cover camera filters, filename alignment, slideshow controls, integrity report downloads, Prometheus exporter listening, and VAAPI transcoding. No breaking changes listed. Upstream notes: https://github.com/immich-app/immich/releases/tag/v3.4.2 and https://github.com/immich-app/immich/releases/tag/v3.4.3
 developer: Alex Tran
 website: https://www.immich.app
 dependencies: []
