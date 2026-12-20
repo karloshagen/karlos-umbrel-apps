@@ -32,7 +32,7 @@ services:
 
   webserver:
     container_name: karlos-paperless_webserver_1
-    image: ghcr.io/paperless-ngx/paperless-ngx:3.4.2@sha256:d704e84f88300eb6ab001ab15720a2330ff99169cf9f94d6b8fcc44b63a84c84
+    image: ghcr.io/paperless-ngx/paperless-ngx:3.6.2@sha256:c73251886e7a45378371a3995a8dd29868e2e0473b02caf8c1da40f24df52628
     restart: on-failure
     depends_on:
       - db
@@ -61,12 +61,13 @@ services:
       PAPERLESS_ADMIN_USER: admin
       PAPERLESS_ADMIN_PASSWORD: $APP_PASSWORD
       PAPERLESS_SECRET_KEY: $APP_SEED
-      PAPERLESS_CONSUMER_POLLING: 30
+      # v3 reads PAPERLESS_CONSUMER_POLLING_INTERVAL (seconds). NAS consume needs polling.
+      PAPERLESS_CONSUMER_POLLING_INTERVAL: 30
       PAPERLESS_TIME_ZONE: Australia/Adelaide
 
   gotenberg:
     container_name: karlos-paperless_gotenberg_1
-    image: docker.io/gotenberg/gotenberg:7.10@sha256:d03b8a04c6e6c5e568b38f57352266dee4674849b71818774025f8f48d869a9a
+    image: docker.io/gotenberg/gotenberg:8.40.0@sha256:53073e798c8ef39ea2187e44cb67bab77894ea2509100b94c4fe3b461f7b2996
     restart: on-failure
 
     # The gotenberg chromium route is used to convert .eml files. We do not
@@ -74,7 +75,7 @@ services:
     command:
       - "gotenberg"
       - "--chromium-disable-javascript=true"
-      - "--chromium-allow-list=file:///tmp/.*"
+      - "--chromium-allow-list=^file:///tmp/.*"
 
   tika:
     container_name: karlos-paperless_tika_1
